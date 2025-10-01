@@ -1,0 +1,121 @@
+import java.util.Scanner;
+
+public class ScientificCalculator {
+
+    public static void displayHeader() {
+        System.out.println("\n===========================================");
+        System.out.println("         SCIENTIFIC CALCULATOR          ");
+        System.out.println("===========================================\n");
+    }
+
+    public static void displayMenu() {
+        System.out.println("Choose an operation:");
+        System.out.println(" 1. Addition (+)");
+        System.out.println(" 2. Subtraction (-)");
+        System.out.println(" 3. Multiplication (x)");
+        System.out.println(" 4. Division (/)");
+        System.out.println(" 5. Power (x^y)");
+        System.out.println(" 6. Square Root (sqrt(x))");
+        System.out.println(" 7. Sine (sin θ)");
+        System.out.println(" 8. Cosine (cos θ)");
+        System.out.println(" 9. Tangent (tan θ)");
+        System.out.println("10. Logarithm (log base 10)");
+        System.out.println("11. Natural Logarithm (ln)");
+        System.out.println("12. Clear");
+        System.out.println(" 0. Exit");
+        System.out.print("\nEnter your choice: ");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double currentValue = 0;
+        boolean firstInput = true;
+        int choice;
+
+        displayHeader();
+
+        while (true) {
+            if (firstInput) {
+                System.out.print("Enter initial number: ");
+                currentValue = sc.nextDouble();
+                firstInput = false;
+            }
+
+            displayMenu();
+            choice = sc.nextInt();
+
+            if (choice == 0) {
+                System.out.println("\nThank you for using Scientific Calculator. Goodbye!");
+                break;
+            }
+
+            try {
+                switch (choice) {
+                    case 1:
+                        System.out.print("Enter number to add: ");
+                        currentValue += sc.nextDouble();
+                        break;
+                    case 2:
+                        System.out.print("Enter number to subtract: ");
+                        currentValue -= sc.nextDouble();
+                        break;
+                    case 3:
+                        System.out.print("Enter number to multiply: ");
+                        currentValue *= sc.nextDouble();
+                        break;
+                    case 4:
+                        System.out.print("Enter number to divide: ");
+                        double divisor = sc.nextDouble();
+                        if (divisor == 0) throw new ArithmeticException("Cannot divide by zero.");
+                        currentValue /= divisor;
+                        break;
+                    case 5:
+                        System.out.print("Enter exponent: ");
+                        currentValue = Math.pow(currentValue, sc.nextDouble());
+                        break;
+                    case 6:
+                        if (currentValue < 0) throw new ArithmeticException("Cannot take square root of negative number.");
+                        currentValue = Math.sqrt(currentValue);
+                        break;
+                    case 7:
+                        currentValue = Math.sin(Math.toRadians(currentValue));
+                        break;
+                    case 8:
+                        currentValue = Math.cos(Math.toRadians(currentValue));
+                        break;
+                    case 9:
+                        currentValue = Math.tan(Math.toRadians(currentValue));
+                        break;
+                    case 10:
+                        if (currentValue <= 0) throw new ArithmeticException("Logarithm undefined for zero or negative numbers.");
+                        currentValue = Math.log10(currentValue);
+                        break;
+                    case 11:
+                        if (currentValue <= 0) throw new ArithmeticException("Natural log undefined for zero or negative numbers.");
+                        currentValue = Math.log(currentValue);
+                        break;
+                    case 12:
+                        System.out.print("Enter new starting number: ");
+                        currentValue = sc.nextDouble();
+                        break;
+                    default:
+                        System.out.println("Invalid choice. Please select a valid option.");
+                        continue;
+                }
+
+                System.out.printf("Current Value: %.6f%n", currentValue);
+                System.out.println("-------------------------------------------");
+
+            } catch (ArithmeticException e) {
+                System.out.println("Error: " + e.getMessage());
+                System.out.println("-------------------------------------------");
+            } catch (Exception e) {
+                System.out.println("Error: Invalid input. Please enter valid numbers.");
+                System.out.println("-------------------------------------------");
+                sc.nextLine(); // Clear the invalid input
+            }
+        }
+
+        sc.close();
+    }
+}
